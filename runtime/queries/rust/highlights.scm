@@ -138,10 +138,10 @@
   (#lua-match? @type "^[A-Z]")
   (#lua-match? @constant "^[A-Z]"))
 
-[
-  (crate)
-  (super)
-] @module
+((crate) @module
+  (#not-has-parent? @module extern_crate_declaration))
+
+(super) @module
 
 (scoped_use_list
   path: (identifier) @module)
@@ -241,6 +241,9 @@
   "use"
   "mod"
 ] @keyword.import
+
+(extern_crate_declaration
+  (crate) @keyword.import)
 
 (use_as_clause
   "as" @keyword.import)

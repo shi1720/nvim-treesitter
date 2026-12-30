@@ -10,3 +10,7 @@ use super::a;
 use super::{b, c};
 //  ^ @module
 //  ^ !keyword
+
+extern crate log;
+//     ^ @keyword.import
+//     ^ !module
